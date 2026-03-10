@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jordan Mercer — Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --text: #d4d4d4;
+      --muted: #666;
+      --accent: #4ec9b0;
+      --accent2: #569cd6;
+      --red: #f44747;
+      --yellow: #dcdcaa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* Scanline overlay — subtle */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(14,14,14,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    nav .inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta span {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #e8e8e8;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      padding: 10px 20px;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0e0e0e;
+      border: 1px solid var(--accent);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--muted);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: #3a3a3a;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 16px;
+    }
+
+    .project-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    .project-lang {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .project-footer {
+      margin-top: 16px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .project-stat {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list {
+      display: grid;
+      gap: 32px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .exp-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    .exp-date {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .exp-role {
+      font-size: 15px;
+      color: #e8e8e8;
+      font-weight: 400;
+      margin-bottom: 2px;
+    }
+
+    .exp-company {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .exp-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-group h4 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .skill-group ul {
+      list-style: none;
+    }
+
+    .skill-group li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 3px 0;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .skill-group li::before {
+      content: '— ';
+      color: var(--border);
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 2px;
+    }
+
+    .contact-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1, .hero-bio, .hero-tags, .hero-cta {
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .hero-bio  { animation-delay: 0.08s; }
+    .hero-tags { animation-delay: 0.14s; }
+    .hero-cta  { animation-delay: 0.20s; }
+
+    /* ── CURSOR BLINK ── */
+    .cursor::after {
+      content: '█';
+      animation: blink 1.1s step-end infinite;
+      color: var(--accent);
+      font-size: 0.8em;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="inner">
+      <div class="nav-logo">jmercer<span>_dev</span></div>
+      <ul class="nav-links">
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero" style="border-bottom:none; padding-bottom: 56px;">
+      <div class="hero-meta"><span>//</span> Brisbane, QLD — Open to remote</div>
+      <h1>Jordan Mercer<span class="cursor"></span></h1>
+      <p class="hero-bio">
+        Freelance developer and IT contractor. I build backend systems, 
+        internal tools, and occasionally fix things that shouldn't have been 
+        broken in the first place. Previously Melbourne and Christchurch.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Bash</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Networking</span>
+        <span class="tag">Docker</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Home Lab</span>
+        <span class="tag">CTF</span>
+      </div>
+      <div class="hero-cta">
+        <a href="mailto:jordan.l.mercer@gmail.com" class="btn btn-primary">get in touch</a>
+        <a href="https://github.com/jmercer-dev" class="btn btn-ghost">github</a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-label">projects</div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-name">network-tools</span>
+            <span class="project-lang">
+              <span class="lang-dot" style="background:#3572A5;"></span>Python
+            </span>
+          </div>
+          <p class="project-desc">
+            A small collection of utilities for network diagnostics — port scanning, 
+            latency checks, basic banner grabbing. Written for my own home lab. 
+            Nothing fancy.
+          </p>
+          <div class="project-footer">
+            <span class="project-stat">★ 12</span>
+            <span class="project-stat">⑂ 3</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-name">home-lab-notes</span>
+            <span class="project-lang">
+              <span class="lang-dot" style="background:#e34c26;"></span>Markdown
+            </span>
+          </div>
+          <p class="project-desc">
+            Running notes from my home lab setup. Proxmox, pfSense, 
+            a couple of Raspberry Pis doing things they probably shouldn't. 
+            Mostly here so I can find things later.
+          </p>
+          <div class="project-footer">
+            <span class="project-stat">★ 8</span>
+            <span class="project-stat">⑂ 1</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-name">log-parser</span>
+            <span class="project-lang">
+              <span class="lang-dot" style="background:#89e051;"></span>Bash
+            </span>
+          </div>
+          <p class="project-desc">
+            Quick bash scripts for parsing syslog and Apache access logs into 
+            something readable. Started as a one-liner, ended up with 
+            a flag system. As these things do.
+          </p>
+          <div class="project-footer">
+            <span class="project-stat">★ 5</span>
+            <span class="project-stat">⑂ 2</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">experience</div>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <span class="exp-date">2021 — now</span>
+          <div>
+            <div class="exp-role">Freelance Developer / IT Contractor</div>
+            <div class="exp-company">Self-employed — Brisbane, QLD</div>
+            <p class="exp-desc">
+              Contract work across small-to-mid sized businesses. 
+              Internal tooling, server maintenance, network troubleshooting, 
+              a surprising amount of Python scripting. Some clients since 2019.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-date">2018 — 2021</span>
+          <div>
+            <div class="exp-role">Junior Systems Administrator</div>
+            <div class="exp-company">Meridian IT Services — Melbourne, VIC</div>
+            <p class="exp-desc">
+              Internal IT for a mid-sized firm. Helpdesk escalations, 
+              Windows Server administration, some light scripting work. 
+              Left when the contract role came up.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-date">2015 — 2018</span>
+          <div>
+            <div class="exp-role">IT Support Technician</div>
+            <div class="exp-company">Various — Christchurch, NZ</div>
+            <p class="exp-desc">
+              Hardware, helpdesk, basic networking. 
+              Good grounding. Moved to Melbourne in early 2018.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">skills</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <ul>
+            <li>Python</li>
+            <li>Bash</li>
+            <li>SQL</li>
+            <li>HTML / CSS</li>
+            <li>some JS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Infrastructure</h4>
+          <ul>
+            <li>Linux (Debian/RHEL)</li>
+            <li>Docker</li>
+            <li>AWS (EC2, S3, IAM)</li>
+            <li>pfSense</li>
+            <li>Proxmox</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Networking</h4>
+          <ul>
+            <li>TCP/IP</li>
+            <li>DNS / DHCP</li>
+            <li>VPN setup</li>
+            <li>Packet analysis</li>
+            <li>Wireshark</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Other</h4>
+          <ul>
+            <li>Git</li>
+            <li>CTF (casual)</li>
+            <li>Home lab</li>
+            <li>Technical writing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">contact</div>
+      <p style="color: var(--muted); font-size:14px; margin-bottom: 28px; max-width: 480px;">
+        Available for contract and freelance work. Best reached by email. 
+        I check GitHub messages occasionally.
+      </p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">email</div>
+          <div class="contact-value">jordan.l.mercer<br>@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">github</div>
+          <div class="contact-value">github.com/<br>jmercer-dev</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">twitter / x</div>
+          <div class="contact-value">@jmercer_dev</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">location</div>
+          <div class="contact-value">Brisbane, QLD<br>Australia</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Jordan Mercer · jmercer-dev.github.io · built with too much free time</p>
+  </footer>
+
+</body>
+</html>
